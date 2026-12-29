@@ -82,31 +82,13 @@ Removes the restriction between **Diablo mode** and **Superior Pic Quality (Supe
 
 ## Technical Details
 
-**DiabloSuperUnlock — Hook points:**
+**DiabloSuperUnlock — What it does:**
 
-1. `cn.nubia.gameassist.performance.PerformanceModeController`
-   - Method: `isOpenSuperResolution()`
-   - Behavior: Always returns `false`
-   - Purpose: Bypasses the check inside `BiabloTile.handleClick()` (Diablo mode)
-
-2. `cn.nubia.plugin.superresolution.SuperResolutionViewController`
-   - Method: `isEconomizeOrBalanceMode(int)`
-   - Behavior: Always returns `false`
-   - Purpose: Prevents Super Resolution from being auto-disabled in Dengeli/Eko modes
-
-3. `cn.nubia.gameassist.performance.PerformanceModeController`
-   - Method: `getPerformanceMode(String)`
-   - Behavior: Returns `3` instead of `5` when called from `SuperResolutionTile`
-   - Purpose: Bypasses the "Please turn off Diablo mode first" toast
-
-Example of the Diablo block we bypass:
-
-```java
-if (this.mPerformanceModeController.isOpenSuperResolution()) {
-    ToastUtil.showGamemodeToast(...);
-    return false; // Diablo switch was blocked here
-}
-```
+The GameAssist app blocks Diablo / Dengeli modes while Superior Pic Quality is active, and switches
+Super Resolution off in those modes. The module removes the three checks that produce those
+conflicts, so both features can stay on together. Only the checks are affected — the features
+themselves are left untouched. Source code is not published; prebuilt APKs are attached to the
+Releases page.
 
 **DiabloUnleash — What it does:**
 
